@@ -1,13 +1,15 @@
-import type { ImageModelId, ModelId } from '@/lib/ai/model-id';
+import type { ImageModelId, ModelId } from '@/lib/models/model-id';
+import { generatedModelFeatures } from '../models/model-features.generated';
 
 export interface ModelFeatures {
   reasoning: boolean;
-  functionCalling: boolean;
+  toolCall: boolean;
   knowledgeCutoff?: Date;
   input: {
     image: boolean;
     text: boolean;
     pdf: boolean;
+    // video: boolean;
     audio: boolean;
   };
   output: {
@@ -15,13 +17,18 @@ export interface ModelFeatures {
     text: boolean;
     audio: boolean;
   };
+  // temperature: boolean; // TODO: does it replace fixedTemperature?
+  // release date: Date;
+  // last updated: Date;
+  // weights: "Open" | "Closed"
   fixedTemperature?: number;
 }
 
-export const modelFeatures: Record<ModelId, ModelFeatures> = {
+// Base, hand-curated features. Do not remove entries unless truly wrong.
+const customModelFeatures: Record<ModelId, ModelFeatures> = {
   'amazon/nova-lite': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -36,7 +43,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'amazon/nova-micro': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -51,7 +58,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'amazon/nova-pro': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -66,7 +73,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'anthropic/claude-3-opus': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -81,7 +88,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'anthropic/claude-3.5-sonnet': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -96,7 +103,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'anthropic/claude-3.5-haiku': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -111,7 +118,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'anthropic/claude-3.7-sonnet': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -126,7 +133,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'anthropic/claude-opus-4': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -141,7 +148,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'anthropic/claude-sonnet-4': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2025-03-01'),
     input: {
       image: true,
@@ -157,7 +164,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'anthropic/claude-opus-4.1': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-04-01'),
     input: {
       image: true,
@@ -173,7 +180,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'google/gemini-2.5-flash': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2025-01-01'),
     input: {
       image: true,
@@ -189,7 +196,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'google/gemini-2.5-pro': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2025-01-01'),
     input: {
       image: true,
@@ -205,7 +212,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'google/gemini-2.0-flash': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-08-01'),
     input: {
       image: true,
@@ -221,7 +228,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'google/gemini-2.0-flash-lite': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-08-01'),
     input: {
       image: true,
@@ -237,7 +244,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'google/gemini-2.5-flash-lite': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2025-01-01'),
     input: {
       image: true,
@@ -254,7 +261,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
 
   'openai/o3-mini': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2023-10-01'),
     input: {
       image: false,
@@ -270,7 +277,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/o3': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2025-03-01'),
     input: {
       image: true,
@@ -286,7 +293,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/o4-mini': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-05-31'),
     input: {
       image: true,
@@ -303,7 +310,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-4.1': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-06-01'),
     input: {
       image: true,
@@ -319,7 +326,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-4.1-mini': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-06-01'),
     input: {
       image: true,
@@ -335,7 +342,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-4.1-nano': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -350,7 +357,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-4o': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2023-10-01'),
     input: {
       image: true,
@@ -366,7 +373,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-4o-mini': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2023-10-01'),
     input: {
       image: true,
@@ -383,7 +390,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
 
   'openai/gpt-5': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-10-01'),
     input: {
       image: true,
@@ -399,7 +406,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-5-mini': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-05-31'),
     input: {
       image: true,
@@ -415,7 +422,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-5-nano': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-05-31'),
     input: {
       image: true,
@@ -431,7 +438,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-4-turbo': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2023-12-01'),
     input: {
       image: true,
@@ -447,7 +454,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-3.5-turbo': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2021-09-01'),
     input: {
       image: false,
@@ -463,7 +470,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-3.5-turbo-instruct': {
     reasoning: false,
-    functionCalling: false,
+    toolCall: false,
     knowledgeCutoff: new Date('2021-09-01'),
     input: {
       image: false,
@@ -479,7 +486,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-oss-120b': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-04-01'),
     input: {
       image: false,
@@ -495,7 +502,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'openai/gpt-oss-20b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-04-01'),
     input: {
       image: false,
@@ -511,7 +518,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'xai/grok-2': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -526,7 +533,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'xai/grok-2-vision': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -541,7 +548,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'xai/grok-3': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -556,7 +563,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'xai/grok-3-fast': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -571,7 +578,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'xai/grok-3-mini': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -586,7 +593,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'xai/grok-3-mini-fast': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -601,7 +608,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'zai/glm-4.5': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-04-01'),
     input: {
       image: false,
@@ -617,7 +624,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'zai/glm-4.5-air': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     knowledgeCutoff: new Date('2024-04-01'),
     input: {
       image: false,
@@ -634,7 +641,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Cohere Command family (official: docs.cohere.com)
   'cohere/command-a': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -649,7 +656,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'cohere/command-r': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -664,7 +671,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'cohere/command-r-plus': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -681,7 +688,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Mistral Pixtral (official: mistral.ai)
   'mistral/pixtral-12b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -696,7 +703,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'mistral/pixtral-large': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -713,7 +720,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Meta Llama 3.2 Vision Instruct (official: ai.meta.com)
   'meta/llama-3.2-11b': {
     reasoning: false,
-    functionCalling: false,
+    toolCall: false,
     input: {
       image: true,
       text: true,
@@ -728,7 +735,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'meta/llama-3.2-90b': {
     reasoning: false,
-    functionCalling: false,
+    toolCall: false,
     input: {
       image: true,
       text: true,
@@ -745,7 +752,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Perplexity Sonar (official: docs.perplexity.ai)
   'perplexity/sonar': {
     reasoning: false,
-    functionCalling: false,
+    toolCall: false,
     input: {
       image: false,
       text: true,
@@ -760,7 +767,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'perplexity/sonar-pro': {
     reasoning: false,
-    functionCalling: false,
+    toolCall: false,
     input: {
       image: false,
       text: true,
@@ -775,7 +782,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'perplexity/sonar-reasoning': {
     reasoning: true,
-    functionCalling: false,
+    toolCall: false,
     input: {
       image: false,
       text: true,
@@ -790,7 +797,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'perplexity/sonar-reasoning-pro': {
     reasoning: true,
-    functionCalling: false,
+    toolCall: false,
     input: {
       image: false,
       text: true,
@@ -806,7 +813,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Anthropic legacy 3-series
   'anthropic/claude-3-haiku': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -823,7 +830,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // DeepSeek
   'deepseek/deepseek-r1': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -838,7 +845,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'deepseek/deepseek-r1-distill-llama-70b': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -853,7 +860,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'deepseek/deepseek-v3': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -868,7 +875,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'deepseek/deepseek-v3.1': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -883,7 +890,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'deepseek/deepseek-v3.1-base': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -898,7 +905,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'deepseek/deepseek-v3.1-thinking': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -915,7 +922,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Google Gemma
   'google/gemma-2-9b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -932,7 +939,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Inception
   'inception/mercury-coder-small': {
     reasoning: false,
-    functionCalling: false,
+    toolCall: false,
     input: {
       image: false,
       text: true,
@@ -949,7 +956,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Meta Llama (text-only)
   'meta/llama-3-70b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -964,7 +971,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'meta/llama-3-8b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -979,7 +986,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'meta/llama-3.1-70b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -994,7 +1001,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'meta/llama-3.1-8b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1009,7 +1016,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'meta/llama-3.2-1b': {
     reasoning: false,
-    functionCalling: false,
+    toolCall: false,
     input: {
       image: false,
       text: true,
@@ -1024,7 +1031,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'meta/llama-3.2-3b': {
     reasoning: false,
-    functionCalling: false,
+    toolCall: false,
     input: {
       image: false,
       text: true,
@@ -1039,7 +1046,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'meta/llama-3.3-70b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1054,7 +1061,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'meta/llama-4-maverick': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1069,7 +1076,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'meta/llama-4-scout': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1086,7 +1093,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Mistral family (text-only unless noted)
   'mistral/codestral': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1101,7 +1108,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'mistral/devstral-small': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1116,7 +1123,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'mistral/magistral-medium': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1131,7 +1138,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'mistral/magistral-small': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1146,7 +1153,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'mistral/ministral-3b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1161,7 +1168,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'mistral/ministral-8b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1176,7 +1183,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'mistral/mistral-large': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1191,7 +1198,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'mistral/mistral-saba-24b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1206,7 +1213,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'mistral/mistral-small': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1221,7 +1228,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'mistral/mixtral-8x22b-instruct': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1238,7 +1245,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Moonshot AI
   'moonshotai/kimi-k2': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1255,7 +1262,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Morph
   'morph/morph-v3-fast': {
     reasoning: false,
-    functionCalling: false,
+    toolCall: false,
     input: {
       image: false,
       text: true,
@@ -1270,7 +1277,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'morph/morph-v3-large': {
     reasoning: false,
-    functionCalling: false,
+    toolCall: false,
     input: {
       image: false,
       text: true,
@@ -1287,7 +1294,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // OpenAI o-series legacy
   'openai/o1': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1304,7 +1311,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Vercel v0
   'vercel/v0-1.0-md': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1319,7 +1326,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'vercel/v0-1.5-md': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1336,7 +1343,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // xAI
   'xai/grok-4': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1353,7 +1360,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Zhipu AI (ZAI)
   'zai/glm-4.5v': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: true,
       text: true,
@@ -1370,7 +1377,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   // Alibaba Qwen3 (text-only here)
   'alibaba/qwen-3-14b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1385,7 +1392,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'alibaba/qwen-3-235b': {
     reasoning: true,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1400,7 +1407,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'alibaba/qwen-3-30b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1415,7 +1422,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'alibaba/qwen-3-32b': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1430,7 +1437,7 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
   'alibaba/qwen3-coder': {
     reasoning: false,
-    functionCalling: true,
+    toolCall: true,
     input: {
       image: false,
       text: true,
@@ -1445,11 +1452,16 @@ export const modelFeatures: Record<ModelId, ModelFeatures> = {
   },
 };
 
+export const modelFeatures = {
+  ...generatedModelFeatures,
+  ...customModelFeatures,
+};
+
 export const imageModelsFeatures: Partial<Record<ImageModelId, ModelFeatures>> =
   {
     'openai/gpt-image-1': {
       reasoning: false,
-      functionCalling: false,
+      toolCall: false,
       knowledgeCutoff: new Date('2025-04-01'),
       input: {
         image: true,
