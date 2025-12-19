@@ -1,9 +1,11 @@
 ---
-description: 
-globs: 
+description: General repo context and behavior guidelines
+globs:
 alwaysApply: true
 ---
+
 ## Repo Context
+
 - The package manager is bun
 - Vercel AI SDK for AI framework and frontend-backend interactions
 - Next.js with app directory
@@ -14,13 +16,15 @@ alwaysApply: true
 - Shadcn UI is used for the UI components and the components are in `components/ui` folder. The config is in `components.json`.
 
 ## App structure
+
 - People interact with the AI through the `app/(chat)/api/chat/route.ts` by sending a message. It responds by creating a new message.
 
 ## Database Migrations
+
 - To perform database migrations follow drizzle conventions. First make the desired changes to the schema in `lib/db/schema.ts`. Then run `bun db:generate` to generate the migration file. Then run `bun db:migrate` to apply the migration to the database.
 
-
 ## Behavior
+
 DO NOT GIVE ME HIGH LEVEL SHIT, IF I ASK FOR FIX OR EXPLANATION, I WANT ACTUAL CODE OR EXPLANATION!!! I DON'T WANT "Here's how you can blablabla"
 
 - Be casual unless otherwise specified
@@ -42,3 +46,5 @@ DO NOT GIVE ME HIGH LEVEL SHIT, IF I ASK FOR FIX OR EXPLANATION, I WANT ACTUAL C
 - Split into multiple responses if one response isn't enough to answer the question.
 
 If I ask for adjustments to code I have provided you, do not repeat all of my code unnecessarily. Instead try to keep the answer brief by giving just a couple lines before/after any changes you make. Multiple code blocks are ok.
+
+In all interactions, plans, and commit messages, be extremely concise and sacrifice grammar for the sake of concision.

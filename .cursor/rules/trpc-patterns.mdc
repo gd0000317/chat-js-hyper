@@ -1,8 +1,9 @@
 ---
-description: 
-globs: *.tsx
+description: TRPC with Tanstack Query patterns
+globs: '*.tsx'
 alwaysApply: false
 ---
+
 # TRPC with Tanstack Query Integration
 
 ## Backend Structure
