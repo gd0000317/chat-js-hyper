@@ -4,13 +4,13 @@ import { z } from "zod";
 import { env } from "@/lib/env";
 import { createModuleLogger } from "../../logger";
 
-const log = createModuleLogger("tools/retrieve");
+const log = createModuleLogger("tools/retrieve-url");
 
 const app = env.FIRECRAWL_API_KEY
   ? new FirecrawlApp({ apiKey: env.FIRECRAWL_API_KEY })
   : null;
 
-export const retrieve = tool({
+export const retrieveUrl = tool({
   description: `Fetch structured information from a single URL via Firecrawl.
 
 Use for:
@@ -78,7 +78,7 @@ Avoid:
         ],
       };
     } catch (error) {
-      log.error({ err: error, url }, "Firecrawl API error in retrieve tool");
+      log.error({ err: error, url }, "Firecrawl API error in retrieveUrl tool");
       return { error: "Failed to retrieve content" };
     }
   },
